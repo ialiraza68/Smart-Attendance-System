@@ -45,6 +45,7 @@ ALLOWED_HOSTS = [
 INSTALLED_APPS = [
     'user',
     'academics',
+    'teacherapi',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
