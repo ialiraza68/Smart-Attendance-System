@@ -449,8 +449,8 @@ class AttendanceSession(models.Model):
         ordering = ['-date', 'section']
         constraints = [
             models.UniqueConstraint(
-                fields=['section', 'date'],
-                name='unique_section_attendance_per_day'
+                fields=['section', 'date', 'taken_by'],
+                name='unique_teacher_section_attendance_per_day'
             ),
         ]
 

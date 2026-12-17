@@ -1,4 +1,5 @@
 import json
+from datetime import timedelta
 
 from django.test import Client, TestCase
 from django.utils import timezone
@@ -6,6 +7,8 @@ from django.utils import timezone
 from academics.models import (
     AcademicClass,
     AcademicSession,
+    AttendanceRecord,
+    AttendanceSession,
     ClassSubject,
     Program,
     Section,
@@ -30,6 +33,17 @@ class TeacherApiAttendanceTests(TestCase):
         self.teacher = Teacher.objects.create(
             user=self.user,
             employee_id="T-001",
+        )
+        self.other_user = User.objects.create_user(
+            username="teacher2",
+            password="secure-password",
+            role="TEACHER",
+            first_name="Morgan",
+            last_name="Teacher",
+        )
+        self.other_teacher = Teacher.objects.create(
+            user=self.other_user,
+            employee_id="T-002",
         )
         session = AcademicSession.objects.create(
             name="2026-2027",
@@ -60,6 +74,19 @@ class TeacherApiAttendanceTests(TestCase):
             class_subject=class_subject,
             section=self.section,
         )
+        other_subject = Subject.objects.create(
+            name="Algorithms",
+            code="CS102",
+        )
+        other_class_subject = ClassSubject.objects.create(
+            academic_class=academic_class,
+            subject=other_subject,
+        )
+        TeachingAssignment.objects.create(
+            teacher=self.other_teacher,
+            class_subject=other_class_subject,
+            section=self.section,
+        )
         self.student = Student.objects.create(
             roll_number="CS-001",
             name="Alex Student",
@@ -70,13 +97,14 @@ class TeacherApiAttendanceTests(TestCase):
             admission_date="2026-08-01",
         )
 
-    def _login(self):
-        csrf_response = self.client.get("/api/auth/csrf/")
+    def _login(self, client=None, username="teacher1"):
+        client = client or self.client
+        csrf_response = client.get("/api/auth/csrf/")
         csrf_token = csrf_response.json()["csrf_token"]
-        response = self.client.post(
+        response = client.post(
             "/api/auth/login/",
             data=json.dumps({
-                "username": "teacher1",
+                "username": username,
                 "password": "secure-password",
             }),
             content_type="application/json",
@@ -126,6 +154,26 @@ class TeacherApiAttendanceTests(TestCase):
         )
         self.assertEqual(draft_response.status_code, 201)
         self.assertEqual(draft_response.json()["session"]["status"], "DRAFT")
+        draft_session_id = draft_response.json()["session"]["id"]
+
+        updated_draft_response = self.client.post(
+            attendance_url,
+            data=json.dumps({
+                "action": "draft",
+                "records": [{
+                    "student_id": self.student.pk,
+                    "status": "LEAVE",
+                    "remarks": "Updated draft",
+                }],
+            }),
+            content_type="application/json",
+            **headers,
+        )
+        self.assertEqual(updated_draft_response.status_code, 200)
+        self.assertEqual(
+            updated_draft_response.json()["session"]["id"],
+            draft_session_id,
+        )
 
         submit_response = self.client.post(
             attendance_url,
@@ -156,6 +204,21 @@ class TeacherApiAttendanceTests(TestCase):
         )
         self.assertEqual(locked_response.status_code, 409)
 
+        AttendanceSession.objects.filter(pk=draft_session_id).update(status="LOCKED")
+        locked_response = self.client.post(
+            attendance_url,
+            data=json.dumps({
+                "action": "draft",
+                "records": [{
+                    "student_id": self.student.pk,
+                    "status": "PRESENT",
+                }],
+            }),
+            content_type="application/json",
+            **headers,
+        )
+        self.assertEqual(locked_response.status_code, 409)
+
     def test_teacher_cannot_read_unassigned_section(self):
         other_section = Section.objects.create(
             class_obj=self.section.class_obj,
@@ -168,3 +231,131 @@ class TeacherApiAttendanceTests(TestCase):
         )
 
         self.assertEqual(response.status_code, 404)
+        attendance_response = self.client.get(
+            f"/api/sections/{other_section.pk}/attendance/"
+            f"{timezone.localdate().isoformat()}/"
+        )
+        self.assertEqual(attendance_response.status_code, 404)
+
+    def test_teachers_have_isolated_sessions_history_and_details(self):
+        today = timezone.localdate()
+        attendance_url = (
+            f"/api/sections/{self.section.pk}/attendance/{today.isoformat()}/"
+        )
+
+        first_csrf = self._login()
+        first_response = self.client.post(
+            attendance_url,
+            data=json.dumps({
+                "action": "submit",
+                "records": [{
+                    "student_id": self.student.pk,
+                    "status": "PRESENT",
+                }],
+            }),
+            content_type="application/json",
+            HTTP_X_CSRFTOKEN=first_csrf,
+        )
+        self.assertEqual(first_response.status_code, 201)
+        first_session_id = first_response.json()["session"]["id"]
+
+        other_client = Client(enforce_csrf_checks=True)
+        other_csrf = self._login(other_client, username="teacher2")
+        second_response = other_client.post(
+            attendance_url,
+            data=json.dumps({
+                "action": "submit",
+                "records": [{
+                    "student_id": self.student.pk,
+                    "status": "ABSENT",
+                }],
+            }),
+            content_type="application/json",
+            HTTP_X_CSRFTOKEN=other_csrf,
+        )
+        self.assertEqual(second_response.status_code, 201)
+        second_session_id = second_response.json()["session"]["id"]
+        self.assertNotEqual(first_session_id, second_session_id)
+
+        first_attendance = self.client.get(attendance_url).json()
+        second_attendance = other_client.get(attendance_url).json()
+        self.assertEqual(first_attendance["session"]["id"], first_session_id)
+        self.assertEqual(
+            first_attendance["students"][0]["attendance"]["status"],
+            "PRESENT",
+        )
+        self.assertEqual(second_attendance["session"]["id"], second_session_id)
+        self.assertEqual(
+            second_attendance["students"][0]["attendance"]["status"],
+            "ABSENT",
+        )
+
+        first_history = self.client.get("/api/attendance/sessions/").json()
+        second_history = other_client.get("/api/attendance/sessions/").json()
+        self.assertEqual([row["id"] for row in first_history["results"]], [first_session_id])
+        self.assertEqual([row["id"] for row in second_history["results"]], [second_session_id])
+        self.assertEqual(
+            self.client.get(
+                f"/api/attendance/sessions/{second_session_id}/"
+            ).status_code,
+            404,
+        )
+        self.assertEqual(
+            other_client.get(
+                f"/api/attendance/sessions/{first_session_id}/"
+            ).status_code,
+            404,
+        )
+        self.assertEqual(
+            self.client.get("/api/dashboard/").json()["summary"]["session_count"],
+            1,
+        )
+        self.assertEqual(
+            other_client.get("/api/dashboard/").json()["summary"]["session_count"],
+            1,
+        )
+
+    def test_attendance_api_rejects_past_and_future_dates_but_history_allows_past(self):
+        csrf_token = self._login()
+        today = timezone.localdate()
+        for selected_date in (
+            today - timedelta(days=1),
+            today + timedelta(days=1),
+        ):
+            url = (
+                f"/api/sections/{self.section.pk}/attendance/"
+                f"{selected_date.isoformat()}/"
+            )
+            get_response = self.client.get(url)
+            self.assertEqual(get_response.status_code, 400)
+            post_response = self.client.post(
+                url,
+                data=json.dumps({"action": "draft", "records": []}),
+                content_type="application/json",
+                HTTP_X_CSRFTOKEN=csrf_token,
+            )
+            self.assertEqual(post_response.status_code, 400)
+
+        past_date = today - timedelta(days=1)
+        past_session = AttendanceSession.objects.create(
+            section=self.section,
+            date=past_date,
+            taken_by=self.teacher,
+            status="SUBMITTED",
+        )
+        AttendanceRecord.objects.create(
+            session=past_session,
+            student=self.student,
+            status="PRESENT",
+            marked_by=self.teacher,
+        )
+        history_response = self.client.get(
+            "/api/attendance/sessions/",
+            {"date": past_date.isoformat()},
+        )
+
+        self.assertEqual(history_response.status_code, 200)
+        self.assertEqual(
+            [row["id"] for row in history_response.json()["results"]],
+            [past_session.pk],
+        )

@@ -10,6 +10,7 @@ from django.db import IntegrityError, transaction
 from django.db.models import Count, Q
 from django.db.models.deletion import ProtectedError
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
 from django.views.decorators.http import require_http_methods, require_POST
 
 from .forms import (
@@ -92,7 +93,7 @@ def dashboard(request):
 @role_required("ADMIN")
 def admin_dashboard(request):
     active_session = AcademicSession.objects.filter(is_active=True).first()
-    today_sessions = AttendanceSession.objects.filter(date=date.today())
+    today_sessions = AttendanceSession.objects.filter(date=timezone.localdate())
     all_students = Student.objects.all()
     all_classes = AcademicClass.objects.filter(is_active=True)
     all_sections = Section.objects.filter(is_active=True)
@@ -137,7 +138,7 @@ def admin_dashboard(request):
         "attendance_submitted_today": today_sessions.filter(status="SUBMITTED").count(),
         "attendance_draft_today": today_sessions.filter(status="DRAFT").count(),
         "attendance_present_today": AttendanceRecord.objects.filter(
-            session__date=date.today(), status="PRESENT"
+            session__date=timezone.localdate(), status="PRESENT"
         ).count(),
     })
 
@@ -462,7 +463,7 @@ def teacher_subjects(request):
 
 def _attendance_sections(request):
     sections = Section.objects.filter(is_active=True, class_obj__is_active=True)
-    if request.user.role == "TEACHER":
+    if request.user.role == "TEACHER" and not request.user.is_superuser:
         sections = sections.filter(
             teaching_assignments__teacher__user=request.user,
             teaching_assignments__is_active=True,
@@ -479,8 +480,9 @@ def _attendance_session_queryset(request):
         absent_count=Count("records", filter=Q(records__status="ABSENT")),
         leave_count=Count("records", filter=Q(records__status="LEAVE")),
     )
-    if request.user.role == "TEACHER":
+    if request.user.role == "TEACHER" and not request.user.is_superuser:
         qs = qs.filter(
+            taken_by__user=request.user,
             section__teaching_assignments__teacher__user=request.user,
             section__teaching_assignments__is_active=True,
         )
@@ -496,7 +498,7 @@ def _teacher_can_access_section(request, section):
 
 @role_required("TEACHER", "ADMIN")
 def attendance_dashboard(request):
-    today = date.today()
+    today = timezone.localdate()
     sessions = _attendance_session_queryset(request)
     sections = _attendance_sections(request)
     today_sessions = sessions.filter(date=today)
@@ -525,26 +527,38 @@ def attendance_take(request, section_id=None, session_id=None):
                 section_id = None
     sections = _attendance_sections(request)
     selected_section = get_object_or_404(sections, pk=section_id) if section_id else None
-    selected_date = request.POST.get("date") or request.GET.get("date") or date.today().isoformat()
+    today = timezone.localdate()
+    selected_date = request.POST.get("date") or request.GET.get("date") or today.isoformat()
     try:
         selected_date = date.fromisoformat(selected_date)
     except ValueError:
-        selected_date = date.today()
-    future_requested = selected_date > date.today()
-    if future_requested:
-        messages.error(request, "Attendance date cannot be in the future.")
-        selected_date = date.today()
+        selected_date = today
+    rejected_date = selected_date != today
+    if rejected_date:
+        messages.error(request, "Attendance can only be taken for today.")
+        selected_date = today
     session = None
     if session_id:
-        session = get_object_or_404(AttendanceSession, pk=session_id)
+        session = get_object_or_404(
+            AttendanceSession.objects.filter(taken_by__user=request.user),
+            pk=session_id,
+        )
         if not _teacher_can_access_section(request, session.section):
             return redirect("dashboard")
+        if session.date != today:
+            messages.error(request, "Past attendance can only be viewed from history.")
+            return redirect("attendance_session_detail", session_id=session.pk)
         selected_section = session.section
+        selected_date = session.date
     elif selected_section:
-        session = AttendanceSession.objects.filter(section=selected_section, date=selected_date).first()
+        session = AttendanceSession.objects.filter(
+            section=selected_section,
+            date=selected_date,
+            taken_by=request.user.teacher_profile,
+        ).first()
     students = Student.objects.filter(section=selected_section, status="ACTIVE").order_by("roll_number") if selected_section else Student.objects.none()
     records = {record.student_id: record for record in session.records.all()} if session else {}
-    if request.method == "POST" and selected_section and not future_requested:
+    if request.method == "POST" and selected_section and not rejected_date:
         action = request.POST.get("action", "draft")
         statuses = {}
         invalid = False
@@ -563,7 +577,8 @@ def attendance_take(request, section_id=None, session_id=None):
                     session, created = AttendanceSession.objects.select_for_update().get_or_create(
                         section=selected_section,
                         date=selected_date,
-                        defaults={"taken_by": request.user.teacher_profile, "status": "DRAFT"},
+                        taken_by=request.user.teacher_profile,
+                        defaults={"status": "DRAFT"},
                     )
                     if session.status in {"LOCKED", "SUBMITTED"}:
                         raise ValueError("This attendance session is no longer editable.")

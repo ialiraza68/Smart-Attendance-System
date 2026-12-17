@@ -4,6 +4,11 @@
 
 !attandencesystem/
 attandencesystem/*
+!attandencesystem/academics/
+attandencesystem/academics/*
+!attandencesystem/academics/migrations/
+attandencesystem/academics/migrations/*
+!attandencesystem/academics/migrations/*.py
 !attandencesystem/teacherapi/
 attandencesystem/teacherapi/*
 !attandencesystem/teacherapi/*.py

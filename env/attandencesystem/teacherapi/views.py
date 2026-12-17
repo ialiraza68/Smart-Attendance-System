@@ -157,8 +157,6 @@ def _parse_date(raw_value, field_name):
         parsed = date.fromisoformat(raw_value)
     except (TypeError, ValueError):
         return None, _error(f"{field_name} must be a valid YYYY-MM-DD date.")
-    if parsed > timezone.localdate():
-        return None, _error(f"{field_name} cannot be in the future.")
     return parsed, None
 
 
@@ -256,6 +254,7 @@ def dashboard(request):
     sections = _teacher_sections(request.teacher)
     today_sessions = AttendanceSession.objects.filter(
         section__in=sections,
+        taken_by=request.teacher,
         date=timezone.localdate(),
     ).annotate(
         present_count=Count("records", filter=Q(records__status="PRESENT")),
@@ -372,10 +371,16 @@ def section_attendance(request, section_id, attendance_date):
     selected_date, error = _parse_date(attendance_date, "date")
     if error:
         return error
+    if selected_date != timezone.localdate():
+        return _error(
+            "Attendance can only be taken for today.",
+            code="invalid_attendance_date",
+        )
 
     session = AttendanceSession.objects.filter(
         section=section,
         date=selected_date,
+        taken_by=request.teacher,
     ).first()
 
     if request.method == "GET":
@@ -459,10 +464,8 @@ def section_attendance(request, section_id, attendance_date):
             session, created = AttendanceSession.objects.select_for_update().get_or_create(
                 section=section,
                 date=selected_date,
-                defaults={
-                    "taken_by": request.teacher,
-                    "status": "DRAFT",
-                },
+                taken_by=request.teacher,
+                defaults={"status": "DRAFT"},
             )
             if session.status in {"SUBMITTED", "LOCKED"}:
                 return _error(
@@ -527,6 +530,7 @@ def attendance_history(request):
     sections_queryset = _teacher_sections(request.teacher)
     sessions = AttendanceSession.objects.filter(
         section__in=sections_queryset,
+        taken_by=request.teacher,
     ).select_related(
         "section__class_obj__program",
         "section__class_obj__session",
@@ -615,6 +619,7 @@ def attendance_session_detail(request, session_id):
     session = AttendanceSession.objects.filter(
         pk=session_id,
         section__in=_teacher_sections(request.teacher),
+        taken_by=request.teacher,
     ).select_related(
         "section__class_obj__program",
         "section__class_obj__session",
