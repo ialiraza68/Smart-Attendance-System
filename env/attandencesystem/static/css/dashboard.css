@@ -107,7 +107,7 @@
 
 /* Current Session Spotlight Card */
 .session-banner {
-    background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
     color: #ffffff;
     border-radius: var(--radius-lg);
     padding: 1.5rem 1.75rem;

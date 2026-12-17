@@ -1,7 +1,7 @@
 ﻿from datetime import date, timedelta
 
 from django.contrib.auth import get_user_model
-from django.test import TestCase
+from django.test import Client, TestCase
 from django.urls import reverse
 
 from .models import (
@@ -9,6 +9,29 @@ from .models import (
     ClassSubject, Program, Section, Student, Subject, Teacher,
     TeachingAssignment,
 )
+
+
+class LoginCsrfTests(TestCase):
+    def test_login_form_submits_with_valid_csrf_token(self):
+        client = Client(enforce_csrf_checks=True)
+        response = client.get(reverse("login"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'name="csrfmiddlewaretoken"')
+        csrf_cookie = client.cookies.get("csrftoken")
+        self.assertIsNotNone(csrf_cookie)
+
+        response = client.post(
+            reverse("login"),
+            {
+                "username": "missing-user",
+                "password": "invalid-password",
+                "csrfmiddlewaretoken": csrf_cookie.value,
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Invalid username or password.")
 
 
 class AttendanceWorkflowTests(TestCase):

@@ -19,10 +19,10 @@
     --color-border-dark: #cbd5e1;
     
     /* Brand & Accent (10% Budget) */
-    --color-primary: #1e3a8a;          /* Deep academic blue */
+    --color-primary: #2563eb;
     --color-primary-light: #2563eb;
     --color-primary-subtle: #eff6ff;
-    --color-primary-hover: #1e40af;
+    --color-primary-hover: #2563eb;
     
     /* Semantic Status Colors */
     --color-success: #15803d;
@@ -679,6 +679,24 @@ img {
 .btn-primary:hover {
     background-color: var(--color-primary-hover);
     color: #ffffff;
+}
+
+form .btn-primary {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+form .btn-primary:hover {
+    background-color: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+    color: #ffffff;
+    filter: brightness(0.92);
+}
+
+form .btn-primary:active {
+    background-color: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+    filter: brightness(0.82);
 }
 
 .btn-secondary {

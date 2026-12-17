@@ -3,52 +3,177 @@
 {% block extra_css %}
 <style>
     .attendance-register {
-        --attendance-ink: #172554;
-        --attendance-line: #dbeafe;
+        --register-ink: #2563eb;
+        --register-line: #dbeafe;
+        min-width: 0;
     }
 
     .attendance-register .page-header {
         align-items: center;
-        margin-bottom: 1.5rem;
-        padding: 1.25rem 1.4rem;
-        border: 1px solid var(--attendance-line);
+        gap: 1.25rem;
+        margin-bottom: 1.25rem;
+        padding: 1.4rem 1.5rem;
+        border: 1px solid var(--register-line);
         border-radius: 1rem;
-        background: radial-gradient(circle at 100% 0, rgba(124, 58, 237, 0.13), transparent 35%), linear-gradient(120deg, #eef5ff, #ffffff 72%);
+        background: radial-gradient(circle at 90% 10%, rgba(37, 99, 235, 0.1), transparent 34%), linear-gradient(120deg, #eef5ff, #ffffff 68%);
+    }
+
+    .attendance-register .register-heading {
+        min-width: 0;
+    }
+
+    .attendance-register .register-eyebrow {
+        display: block;
+        margin-bottom: 0.4rem;
+        color: #2563eb;
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
     }
 
     .attendance-register .page-title {
-        color: var(--attendance-ink);
-        font-size: clamp(1.4rem, 3vw, 2rem);
+        color: var(--register-ink);
+        font-size: clamp(1.45rem, 3vw, 2rem);
         letter-spacing: -0.035em;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
     }
 
-    .attendance-register .page-description {
+    .attendance-register .register-meta {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.55rem 0.8rem;
+        margin-top: 0.8rem;
+        color: #64748b;
+        font-size: 0.82rem;
+    }
+
+    .attendance-register .register-meta-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+    }
+
+    .attendance-register .register-meta-item i {
         color: #64748b;
     }
 
-    .attendance-register .page-header .btn,
-    .attendance-register .data-table .btn {
-        border-radius: 0.55rem;
+    .attendance-register .register-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+        flex-shrink: 0;
+    }
+
+    .attendance-register .register-actions form {
+        margin: 0;
+    }
+
+    .attendance-register .register-actions .btn {
+        min-height: 2.6rem;
+        border-radius: 0.6rem;
         font-weight: 700;
     }
 
-    .attendance-register .card {
+    .attendance-register .session-status,
+    .attendance-register .student-status {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.3rem 0.65rem;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        line-height: 1.25;
+        white-space: nowrap;
+    }
+
+    .attendance-register .session-status--draft,
+    .attendance-register .student-status--leave {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .attendance-register .session-status--submitted,
+    .attendance-register .student-status--present {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .attendance-register .session-status--locked {
+        background: #e0e7ff;
+        color: #3730a3;
+    }
+
+    .attendance-register .student-status--absent {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .attendance-register .register-card {
+        min-width: 0;
         overflow: hidden;
-        border: 1px solid var(--attendance-line);
+        border: 1px solid var(--register-line);
         border-radius: 1rem;
-        box-shadow: 0 14px 32px rgba(30, 64, 175, 0.07);
+        box-shadow: 0 14px 32px rgba(37, 99, 235, 0.07);
+    }
+
+    .attendance-register .card-header {
+        padding: 1rem 1.25rem;
+        background: linear-gradient(90deg, #f4f7ff, #ffffff);
+        border-bottom: 1px solid var(--register-line);
+    }
+
+    .attendance-register .register-card-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    .attendance-register .card-title {
+        color: var(--register-ink);
+        font-size: 1rem;
+        font-weight: 700;
+    }
+
+    .attendance-register .record-count {
+        flex-shrink: 0;
+        padding: 0.3rem 0.65rem;
+        border-radius: 999px;
+        background: #eff6ff;
+        color: #2563eb;
+        font-size: 0.75rem;
+        font-weight: 700;
+    }
+
+    .attendance-register .table-responsive {
+        max-width: 100%;
+        overflow-x: auto;
+        background: #ffffff;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .attendance-register .data-table {
+        width: 100%;
+        min-width: 720px;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 0.875rem;
     }
 
     .attendance-register .data-table thead th {
-        background: linear-gradient(135deg, #172554, #1e40af);
+        padding: 0.8rem 1rem;
+        background: linear-gradient(135deg, #2563eb, #3b82f6);
         color: #dbeafe;
         border-bottom: 0;
-    }
-
-    .attendance-register .data-table tbody td {
-        padding-top: 0.9rem;
-        padding-bottom: 0.9rem;
-        border-bottom-color: #eaf2ff;
+        font-size: 0.72rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        white-space: nowrap;
     }
 
     .attendance-register .data-table tbody tr:nth-child(even) {
@@ -58,11 +183,264 @@
     .attendance-register .data-table tbody tr:hover {
         background: #eff6ff;
     }
+
+    .attendance-register .data-table tbody td {
+        padding: 0.85rem 1rem;
+        border-bottom: 1px solid #eaf2ff;
+        color: #334155;
+        vertical-align: middle;
+    }
+
+    .attendance-register .data-table tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .attendance-register .data-table th:first-child,
+    .attendance-register .data-table td:first-child {
+        width: 130px;
+        white-space: nowrap;
+    }
+
+    .attendance-register .data-table th:nth-child(3),
+    .attendance-register .data-table td:nth-child(3) {
+        width: 150px;
+    }
+
+    .attendance-register .data-table .actions-column,
+    .attendance-register .data-table .actions-cell {
+        width: 130px;
+        text-align: right;
+    }
+
+    .attendance-register .data-table .btn {
+        border-radius: 0.55rem;
+        font-weight: 700;
+    }
+
+    .attendance-register .empty-register {
+        padding: 2rem 1rem;
+        color: #64748b;
+        text-align: center;
+    }
+
+    @media (max-width: 700px) {
+        .attendance-register .page-header {
+            align-items: stretch;
+            flex-direction: column;
+            padding: 1.15rem;
+        }
+
+        .attendance-register .register-actions {
+            width: 100%;
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .attendance-register .register-actions .btn {
+            width: 100%;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .attendance-register .card-header {
+            padding: 0.9rem 1rem;
+        }
+
+        .attendance-register .table-responsive {
+            overflow: visible;
+        }
+
+        .attendance-register .data-table {
+            display: block;
+            min-width: 0;
+        }
+
+        .attendance-register .data-table thead {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .attendance-register .data-table tbody {
+            display: grid;
+            gap: 0.7rem;
+            padding: 0.75rem;
+        }
+
+        .attendance-register .data-table tbody tr {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 0.45rem 0.8rem;
+            padding: 0.9rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.8rem;
+            background: #ffffff;
+            box-shadow: 0 3px 10px rgba(37, 99, 235, 0.05);
+        }
+
+        .attendance-register .data-table tbody tr:hover {
+            background: #ffffff;
+        }
+
+        .attendance-register .data-table tbody td {
+            display: flex;
+            align-items: center;
+            min-width: 0;
+            width: auto;
+            padding: 0;
+            border: 0;
+            text-align: left;
+            overflow-wrap: anywhere;
+        }
+
+        .attendance-register .data-table tbody td::before {
+            flex-shrink: 0;
+            color: #64748b;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            content: attr(data-label);
+        }
+
+        .attendance-register .data-table tbody td[data-label="Student"] {
+            grid-column: 1;
+            grid-row: 1;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .attendance-register .data-table tbody td[data-label="Student"]::before,
+        .attendance-register .data-table tbody td[data-label="Status"]::before,
+        .attendance-register .data-table tbody td[data-label="Actions"]::before {
+            display: none;
+        }
+
+        .attendance-register .data-table tbody td[data-label="Roll"] {
+            grid-column: 1;
+            grid-row: 2;
+            gap: 0.4rem;
+            color: #64748b;
+            font-size: 0.78rem;
+        }
+
+        .attendance-register .data-table tbody td[data-label="Status"] {
+            grid-column: 2;
+            grid-row: 1;
+            justify-self: end;
+        }
+
+        .attendance-register .data-table tbody td[data-label="Remarks"] {
+            grid-column: 1 / -1;
+            grid-row: 3;
+            gap: 0.6rem;
+            align-items: flex-start;
+            padding-top: 0.5rem;
+            border-top: 1px solid #eef2f7;
+            color: #64748b;
+            font-size: 0.8rem;
+        }
+
+        .attendance-register .data-table tbody td[data-label="Actions"] {
+            grid-column: 2;
+            grid-row: 2;
+            justify-self: end;
+            width: auto;
+            text-align: left;
+        }
+
+        .attendance-register .data-table tbody td.empty-register {
+            display: block;
+            grid-column: 1 / -1;
+            padding: 1.5rem 0.75rem;
+            text-align: center;
+        }
+
+        .attendance-register .data-table tbody td.empty-register::before {
+            content: none;
+        }
+    }
 </style>
 {% endblock %}
 {% block content %}
 <div class="attendance-register">
-<div class="page-header"><div><h1 class="page-title">{{ session.section }} · {{ session.date }}</h1><p class="page-description">{{ session.get_status_display }} · Taken by {{ session.taken_by }}</p></div>{% if request.user.role == 'ADMIN' %}<form method="post" action="{% if session.status == 'LOCKED' %}{% url 'attendance_reopen' session.pk %}{% else %}{% url 'attendance_lock' session.pk %}{% endif %}">{% csrf_token %}<button class="btn btn-secondary">{% if session.status == 'LOCKED' %}Reopen{% else %}Lock Session{% endif %}</button></form>{% endif %}</div>
-<div class="card"><div class="table-responsive"><table class="data-table"><thead><tr><th>Roll</th><th>Student</th><th>Status</th><th>Remarks</th><th></th></tr></thead><tbody>{% for record in records %}<tr><td>{{ record.student.roll_number }}</td><td>{{ record.student.name }}</td><td>{{ record.get_status_display }}</td><td>{{ record.remarks|default:'—' }}</td><td>{% if request.user.role == 'ADMIN' and session.status != 'LOCKED' %}<a class="btn btn-sm btn-secondary" href="{% url 'attendance_correct' record.pk %}">Correct</a>{% endif %}</td></tr>{% endfor %}</tbody></table></div></div>
+    <header class="page-header">
+        <div class="register-heading">
+            <span class="register-eyebrow">Attendance register</span>
+            <h1 class="page-title">{{ session.section }}</h1>
+            <div class="register-meta">
+                <span class="register-meta-item">
+                    <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                    {{ session.date }}
+                </span>
+                <span class="session-status session-status--{{ session.status|lower }}">
+                    {{ session.get_status_display }}
+                </span>
+                <span class="register-meta-item">Taken by {{ session.taken_by }}</span>
+            </div>
+        </div>
+        <div class="register-actions">
+            <a class="btn btn-secondary" href="{% url 'attendance_history' %}">Attendance history</a>
+            {% if request.user.role == 'ADMIN' %}
+            <form method="post" action="{% if session.status == 'LOCKED' %}{% url 'attendance_reopen' session.pk %}{% else %}{% url 'attendance_lock' session.pk %}{% endif %}">
+                {% csrf_token %}
+                <button class="btn btn-primary" type="submit">{% if session.status == 'LOCKED' %}Reopen session{% else %}Lock session{% endif %}</button>
+            </form>
+            {% endif %}
+        </div>
+    </header>
+
+    <section class="card register-card" aria-labelledby="student-attendance-title">
+        <div class="card-header register-card-heading">
+            <h2 class="card-title" id="student-attendance-title">Student attendance</h2>
+            <span class="record-count">{{ records|length }} students</span>
+        </div>
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Roll</th>
+                        <th scope="col">Student</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Remarks</th>
+                        {% if request.user.role == 'ADMIN' and session.status != 'LOCKED' %}
+                        <th class="actions-column" scope="col">Actions</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in records %}
+                    <tr>
+                        <td data-label="Roll">{{ record.student.roll_number }}</td>
+                        <td data-label="Student">{{ record.student.name }}</td>
+                        <td data-label="Status">
+                            <span class="student-status student-status--{{ record.status|lower }}">
+                                {{ record.get_status_display }}
+                            </span>
+                        </td>
+                        <td data-label="Remarks">{{ record.remarks|default:'—' }}</td>
+                        {% if request.user.role == 'ADMIN' and session.status != 'LOCKED' %}
+                        <td class="actions-cell" data-label="Actions">
+                            <a class="btn btn-sm btn-secondary" href="{% url 'attendance_correct' record.pk %}">Correct</a>
+                        </td>
+                        {% endif %}
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td class="empty-register" colspan="{% if request.user.role == 'ADMIN' and session.status != 'LOCKED' %}5{% else %}4{% endif %}">
+                            No student attendance records are available.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
 </div>
 {% endblock %}

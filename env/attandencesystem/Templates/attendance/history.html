@@ -3,78 +3,144 @@
 {% block extra_css %}
 <style>
     .attendance-history {
-        --attendance-ink: #172554;
-        --attendance-blue: #2563eb;
-        --attendance-line: #dbeafe;
+        --history-ink: #2563eb;
+        --history-line: #dbeafe;
+        min-width: 0;
     }
 
     .attendance-history .page-header {
         align-items: center;
-        margin-bottom: 1.5rem;
-        padding: 0 0.25rem;
+        gap: 1.25rem;
+        margin-bottom: 1.25rem;
+        padding: 1.4rem 1.5rem;
+        border: 1px solid var(--history-line);
+        border-radius: 1rem;
+        background: radial-gradient(circle at 90% 10%, rgba(37, 99, 235, 0.1), transparent 34%), linear-gradient(120deg, #eef5ff, #ffffff 68%);
+    }
+
+    .attendance-history .page-header > div {
+        min-width: 0;
     }
 
     .attendance-history .page-title {
-        color: var(--attendance-ink);
+        color: var(--history-ink);
         font-size: clamp(1.65rem, 3vw, 2.2rem);
         letter-spacing: -0.04em;
+        line-height: 1.15;
     }
 
-    .attendance-history .card {
+    .attendance-history .page-description {
+        margin-top: 0.4rem;
+        color: #64748b;
+    }
+
+    .attendance-history .page-header .btn {
+        flex-shrink: 0;
+        border-radius: 0.6rem;
+        font-weight: 700;
+    }
+
+    .attendance-history .history-card {
+        min-width: 0;
         overflow: hidden;
-        border: 1px solid var(--attendance-line);
+        border: 1px solid var(--history-line);
         border-radius: 1rem;
-        box-shadow: 0 14px 32px rgba(30, 64, 175, 0.07);
+        box-shadow: 0 14px 32px rgba(37, 99, 235, 0.07);
     }
 
     .attendance-history .card-body {
-        padding: 1.25rem;
+        padding: 1.35rem;
         background: linear-gradient(135deg, #f4f8ff, #ffffff);
-        border-bottom: 1px solid var(--attendance-line);
+        border-bottom: 1px solid var(--history-line);
+    }
+
+    .attendance-history .filter-heading {
+        margin-bottom: 1rem;
+    }
+
+    .attendance-history .filter-heading h2 {
+        color: var(--history-ink);
+        font-size: 1rem;
+        font-weight: 700;
+    }
+
+    .attendance-history .filter-heading p {
+        margin-top: 0.2rem;
+        color: #64748b;
+        font-size: 0.82rem;
     }
 
     .attendance-history .form-grid {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
         align-items: end;
-        gap: 0.8rem;
+        gap: 0.85rem;
     }
 
     .attendance-history .form-grid p {
         display: grid;
-        gap: 0.35rem;
+        gap: 0.4rem;
+        min-width: 0;
         margin: 0;
-        color: var(--attendance-ink);
-        font-size: 0.78rem;
+        color: #334155;
+        font-size: 0.75rem;
         font-weight: 700;
-        text-transform: uppercase;
+        letter-spacing: 0.025em;
     }
 
     .attendance-history .form-grid input,
     .attendance-history .form-grid select {
-        min-height: 2.55rem;
-        padding: 0.55rem 0.75rem;
-        border: 1px solid #bfdbfe;
-        border-radius: 0.55rem;
+        width: 100%;
+        min-width: 0;
+        min-height: 2.75rem;
+        padding: 0.55rem 0.7rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 0.6rem;
         background: #ffffff;
         color: #1e293b;
         font: inherit;
-        font-size: 0.88rem;
+        font-size: 0.85rem;
+        letter-spacing: normal;
         text-transform: none;
     }
 
+    .attendance-history .form-grid input:focus,
+    .attendance-history .form-grid select:focus {
+        border-color: #2563eb;
+        outline: 0;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
     .attendance-history .form-grid button {
-        min-height: 2.55rem;
-        border-radius: 0.55rem;
+        min-height: 2.75rem;
+        border-radius: 0.6rem;
         font-weight: 700;
     }
 
     .attendance-history .table-responsive {
+        max-width: 100%;
+        overflow-x: auto;
         background: #ffffff;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .attendance-history .data-table {
+        width: 100%;
+        min-width: 920px;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 0.875rem;
     }
 
     .attendance-history .data-table thead th {
-        background: linear-gradient(135deg, #172554, #1e40af);
+        padding: 0.85rem 1rem;
+        background: linear-gradient(135deg, #2563eb, #3b82f6);
         color: #dbeafe;
         border-bottom: 0;
+        font-size: 0.72rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        white-space: nowrap;
     }
 
     .attendance-history .data-table tbody tr:nth-child(even) {
@@ -86,13 +152,176 @@
     }
 
     .attendance-history .data-table tbody td {
-        border-bottom-color: #eaf2ff;
+        padding: 0.9rem 1rem;
+        border-bottom: 1px solid #eaf2ff;
+        color: #334155;
+        vertical-align: middle;
+    }
+
+    .attendance-history .data-table tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .attendance-history .data-table th:nth-child(2),
+    .attendance-history .data-table td:nth-child(2) {
+        min-width: 250px;
+    }
+
+    .attendance-history .data-table th:nth-child(3),
+    .attendance-history .data-table td:nth-child(3) {
+        min-width: 180px;
+    }
+
+    .attendance-history .data-table th:nth-child(4),
+    .attendance-history .data-table th:nth-child(5),
+    .attendance-history .data-table th:nth-child(6),
+    .attendance-history .data-table th:nth-child(7),
+    .attendance-history .data-table td:nth-child(4),
+    .attendance-history .data-table td:nth-child(5),
+    .attendance-history .data-table td:nth-child(6),
+    .attendance-history .data-table td:nth-child(7) {
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .attendance-history .history-date {
+        min-width: 125px;
+        white-space: nowrap;
+    }
+
+    .attendance-history .status-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.3rem 0.65rem;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .attendance-history .status-badge--submitted {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .attendance-history .status-badge--draft {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .attendance-history .status-badge--locked {
+        background: #e0e7ff;
+        color: #3730a3;
+    }
+
+    .attendance-history .empty-history {
+        padding: 2rem 1rem;
+        color: #64748b;
+        text-align: center;
+    }
+
+    .attendance-history .history-card .btn {
+        border-radius: 0.55rem;
+        font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+        .attendance-history .form-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 600px) {
+        .attendance-history .page-header {
+            align-items: stretch;
+            flex-direction: column;
+            padding: 1.15rem;
+        }
+
+        .attendance-history .page-header .btn {
+            width: 100%;
+        }
+
+        .attendance-history .card-body {
+            padding: 1.1rem;
+        }
+
+        .attendance-history .form-grid {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 0.8rem;
+        }
+
+        .attendance-history .form-grid button {
+            width: 100%;
+        }
     }
 </style>
 {% endblock %}
 {% block content %}
 <div class="attendance-history">
-<div class="page-header"><div><h1 class="page-title">Attendance History</h1></div><a class="btn btn-primary" href="{% url 'attendance_take' %}">Take Attendance</a></div>
-<div class="card"><div class="card-body"><form method="get" class="form-grid">{{ form.as_p }}<button class="btn btn-secondary">Filter</button></form></div><div class="table-responsive"><table class="data-table"><thead><tr><th>Date</th><th>Section</th><th>Teacher</th><th>Total</th><th>Present</th><th>Absent</th><th>Leave</th><th>Status</th><th></th></tr></thead><tbody>{% for session in sessions %}<tr><td>{{ session.date }}</td><td>{{ session.section }}</td><td>{{ session.taken_by }}</td><td>{{ session.student_count }}</td><td>{{ session.present_count }}</td><td>{{ session.absent_count }}</td><td>{{ session.leave_count }}</td><td>{{ session.get_status_display }}</td><td><a class="btn btn-sm btn-secondary" href="{% url 'attendance_session_detail' session.pk %}">View</a></td></tr>{% empty %}<tr><td colspan="9">No matching attendance sessions.</td></tr>{% endfor %}</tbody></table></div></div>
+    <header class="page-header">
+        <div>
+            <h1 class="page-title">Attendance History</h1>
+            <p class="page-description">Review attendance records by date, section, or status.</p>
+        </div>
+        <a class="btn btn-primary" href="{% url 'attendance_take' %}">Take Attendance</a>
+    </header>
+
+    <section class="card history-card" aria-label="Attendance history records and filters">
+        <div class="card-body">
+            <div class="filter-heading">
+                <h2 id="history-filters-title">Filter attendance</h2>
+                <p>Choose one or more options to narrow the results.</p>
+            </div>
+            <form method="get" class="form-grid" aria-labelledby="history-filters-title">
+                {{ form.as_p }}
+                <button class="btn btn-primary" type="submit">Filter</button>
+            </form>
+        </div>
+
+        <div class="table-responsive" tabindex="0" aria-label="Attendance history table">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Date</th>
+                        <th scope="col">Section</th>
+                        <th scope="col">Teacher</th>
+                        <th scope="col">Total</th>
+                        <th scope="col">Present</th>
+                        <th scope="col">Absent</th>
+                        <th scope="col">Leave</th>
+                        <th scope="col">Status</th>
+                        <th scope="col" aria-label="Actions"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for session in sessions %}
+                    <tr>
+                        <td class="history-date">{{ session.date }}</td>
+                        <td>{{ session.section }}</td>
+                        <td>{{ session.taken_by }}</td>
+                        <td>{{ session.student_count }}</td>
+                        <td>{{ session.present_count }}</td>
+                        <td>{{ session.absent_count }}</td>
+                        <td>{{ session.leave_count }}</td>
+                        <td>
+                            <span class="status-badge status-badge--{{ session.status|lower }}">
+                                {{ session.get_status_display }}
+                            </span>
+                        </td>
+                        <td>
+                            <a class="btn btn-sm btn-secondary" href="{% url 'attendance_session_detail' session.pk %}">View</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td class="empty-history" colspan="9">No matching attendance sessions.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
 </div>
 {% endblock %}

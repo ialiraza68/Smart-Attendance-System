@@ -3,34 +3,41 @@
 {% block extra_css %}
 <style>
     .attendance-page {
-        --attendance-ink: #172554;
-        --attendance-blue: #2563eb;
-        --attendance-purple: #7c3aed;
+        --attendance-ink: #2563eb;
         --attendance-line: #dbeafe;
-        --attendance-soft: #f5f8ff;
+        min-width: 0;
     }
 
     .attendance-page .page-header {
-        align-items: flex-end;
+        align-items: center;
+        gap: 1.25rem;
         margin-bottom: 1.5rem;
-        padding: 1.4rem 1.5rem;
+        padding: 1.5rem;
         border: 1px solid var(--attendance-line);
         border-radius: 1.1rem;
-        background: radial-gradient(circle at 90% 10%, rgba(124, 58, 237, 0.16), transparent 34%), linear-gradient(120deg, #eef5ff, #ffffff 68%);
+        background: radial-gradient(circle at 90% 10%, rgba(37, 99, 235, 0.1), transparent 34%), linear-gradient(120deg, #eef5ff, #ffffff 68%);
+    }
+
+    .attendance-page .page-header > div:first-child {
+        min-width: 0;
     }
 
     .attendance-page .page-title {
         color: var(--attendance-ink);
         font-size: clamp(1.65rem, 3vw, 2.25rem);
         letter-spacing: -0.04em;
+        line-height: 1.15;
     }
 
     .attendance-page .page-description {
         color: #64748b;
+        margin-top: 0.45rem;
     }
 
     .attendance-page .page-actions {
         gap: 0.6rem;
+        flex-wrap: wrap;
+        flex-shrink: 0;
     }
 
     .attendance-page .page-actions .btn,
@@ -40,6 +47,8 @@
     }
 
     .attendance-page .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 1rem;
         margin-bottom: 1.5rem;
     }
@@ -47,10 +56,22 @@
     .attendance-page .stat-card {
         position: relative;
         overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-width: 0;
+        min-height: 112px;
+        padding: 1.1rem 1.2rem;
         border: 1px solid var(--attendance-line);
         border-radius: 0.95rem;
         background: #ffffff;
-        box-shadow: 0 12px 25px rgba(30, 64, 175, 0.07);
+        box-shadow: 0 12px 25px rgba(37, 99, 235, 0.07);
+        transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .attendance-page .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 30px rgba(37, 99, 235, 0.11);
     }
 
     .attendance-page .stat-card::after {
@@ -60,27 +81,35 @@
         width: 5rem;
         height: 5rem;
         border-radius: 50%;
-        background: linear-gradient(135deg, rgba(37, 99, 235, 0.16), rgba(124, 58, 237, 0.08));
+        background: linear-gradient(135deg, rgba(37, 99, 235, 0.15), rgba(37, 99, 235, 0.08));
         content: "";
+        pointer-events: none;
     }
 
     .attendance-page .stat-label {
         color: #64748b;
         font-weight: 700;
         letter-spacing: 0.04em;
+        font-size: 0.75rem;
+        line-height: 1.4;
         text-transform: uppercase;
     }
 
     .attendance-page .stat-value {
         color: var(--attendance-ink);
-        font-size: 2rem;
+        position: relative;
+        z-index: 1;
+        margin-top: 0.45rem;
+        font-size: clamp(1.65rem, 2.4vw, 2rem);
+        line-height: 1.1;
     }
 
     .attendance-page .card {
         overflow: hidden;
         border: 1px solid var(--attendance-line);
         border-radius: 1rem;
-        box-shadow: 0 14px 32px rgba(30, 64, 175, 0.07);
+        box-shadow: 0 14px 32px rgba(37, 99, 235, 0.07);
+        margin-bottom: 1.5rem;
     }
 
     .attendance-page .card-header {
@@ -93,10 +122,29 @@
         color: var(--attendance-ink);
     }
 
+    .attendance-page .table-responsive {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .attendance-page .data-table {
+        width: 100%;
+        min-width: 690px;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 0.875rem;
+    }
+
     .attendance-page .data-table thead th {
-        background: linear-gradient(135deg, #172554, #1e40af);
+        padding: 0.85rem 1rem;
+        background: linear-gradient(135deg, #2563eb, #3b82f6);
         color: #dbeafe;
         border-bottom: 0;
+        font-size: 0.72rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        white-space: nowrap;
     }
 
     .attendance-page .data-table tbody tr:nth-child(even) {
@@ -108,23 +156,136 @@
     }
 
     .attendance-page .data-table tbody td {
-        padding-top: 0.9rem;
-        padding-bottom: 0.9rem;
-        border-bottom-color: #eaf2ff;
+        padding: 0.9rem 1rem;
+        border-bottom: 1px solid #eaf2ff;
+    }
+
+    .attendance-page .empty-sessions {
+        color: #64748b;
+        text-align: center;
+    }
+
+    @media (max-width: 900px) {
+        .attendance-page .stats-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 600px) {
+        .attendance-page .page-header {
+            align-items: stretch;
+            padding: 1.15rem;
+        }
+
+        .attendance-page .page-actions {
+            width: 100%;
+        }
+
+        .attendance-page .page-actions .btn {
+            flex: 1 1 0;
+        }
+
+        .attendance-page .stats-grid {
+            gap: 0.75rem;
+        }
+
+        .attendance-page .stat-card {
+            min-height: 100px;
+            padding: 0.9rem;
+        }
+
+        .attendance-page .card-header {
+            padding: 0.95rem 1rem;
+        }
+    }
+
+    @media (max-width: 360px) {
+        .attendance-page .page-header {
+            padding: 1rem;
+        }
+
+        .attendance-page .page-actions {
+            flex-direction: column;
+        }
+
+        .attendance-page .page-actions .btn {
+            width: 100%;
+        }
+
+        .attendance-page .stat-label {
+            font-size: 0.68rem;
+        }
     }
 </style>
 {% endblock %}
 {% block content %}
 <div class="attendance-page">
-<div class="page-header"><div><h1 class="page-title">Attendance Dashboard</h1><p class="page-description">Recorded attendance for your authorized sections.</p></div><div class="page-actions"><a class="btn btn-primary" href="{% url 'attendance_take' %}">Take Attendance</a><a class="btn btn-secondary" href="{% url 'attendance_history' %}">History</a></div></div>
-<div class="stats-grid">
-    <div class="stat-card"><span class="stat-label">Sections</span><div class="stat-value">{{ section_count }}</div></div>
-    <div class="stat-card"><span class="stat-label">Active Students</span><div class="stat-value">{{ student_count }}</div></div>
-    <div class="stat-card"><span class="stat-label">Submitted Today</span><div class="stat-value">{{ submitted_today }}</div></div>
-    <div class="stat-card"><span class="stat-label">Drafts Today</span><div class="stat-value">{{ draft_today }}</div></div>
-</div>
-<div class="card"><div class="card-header"><h2 class="card-title">Today's Sessions</h2></div><div class="table-responsive"><table class="data-table"><thead><tr><th>Section</th><th>Status</th><th>Students</th><th>Present</th><th>Absent</th><th>Leave</th><th></th></tr></thead><tbody>
-{% for session in today_sessions %}<tr><td>{{ session.section }}</td><td>{{ session.get_status_display }}</td><td>{{ session.student_count }}</td><td>{{ session.present_count }}</td><td>{{ session.absent_count }}</td><td>{{ session.leave_count }}</td><td><a class="btn btn-sm btn-secondary" href="{% url 'attendance_session_detail' session.pk %}">View</a></td></tr>{% empty %}<tr><td colspan="7">No attendance session has been recorded today.</td></tr>{% endfor %}
-</tbody></table></div></div>
+    <header class="page-header">
+        <div>
+            <h1 class="page-title">Attendance Dashboard</h1>
+            <p class="page-description">Recorded attendance for your authorized sections.</p>
+        </div>
+        <div class="page-actions">
+            <a class="btn btn-primary" href="{% url 'attendance_take' %}">Take Attendance</a>
+            <a class="btn btn-secondary" href="{% url 'attendance_history' %}">History</a>
+        </div>
+    </header>
+
+    <section class="stats-grid" aria-label="Attendance summary">
+        <div class="stat-card">
+            <span class="stat-label">Sections</span>
+            <div class="stat-value">{{ section_count }}</div>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Active Students</span>
+            <div class="stat-value">{{ student_count }}</div>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Submitted Today</span>
+            <div class="stat-value">{{ submitted_today }}</div>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Drafts Today</span>
+            <div class="stat-value">{{ draft_today }}</div>
+        </div>
+    </section>
+
+    <section class="card attendance-sessions" aria-labelledby="attendance-sessions-title">
+        <div class="card-header">
+            <h2 class="card-title" id="attendance-sessions-title">Today's Sessions</h2>
+        </div>
+        <div class="table-responsive" tabindex="0" aria-label="Today's attendance sessions">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Section</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Students</th>
+                        <th scope="col">Present</th>
+                        <th scope="col">Absent</th>
+                        <th scope="col">Leave</th>
+                        <th scope="col" aria-label="Actions"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for session in today_sessions %}
+                    <tr>
+                        <td>{{ session.section }}</td>
+                        <td>{{ session.get_status_display }}</td>
+                        <td>{{ session.student_count }}</td>
+                        <td>{{ session.present_count }}</td>
+                        <td>{{ session.absent_count }}</td>
+                        <td>{{ session.leave_count }}</td>
+                        <td><a class="btn btn-sm btn-secondary" href="{% url 'attendance_session_detail' session.pk %}">View</a></td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td class="empty-sessions" colspan="7">No attendance session has been recorded today.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
 </div>
 {% endblock %}
