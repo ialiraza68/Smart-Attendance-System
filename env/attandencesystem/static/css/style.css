@@ -5,41 +5,45 @@
    ========================================================================== */
 
 :root {
-    /* Color Palette (60-30-10 Rule) */
-    --color-bg: #f8fafc;
-    --color-surface: #ffffff;
-    --color-surface-hover: #f1f5f9;
-    --color-surface-subtle: #f8fafc;
+    /* Aqualis Aqua Teal palette */
+    --color-bg: #E6F7F5;
+    --color-surface: #FFFFFF;
+    --color-surface-hover: #EAF6F3;
+    --color-surface-subtle: #E6F7F5;
     
     /* Text & Neutral Hierarchy */
-    --color-text-main: #0f172a;
-    --color-text-muted: #64748b;
-    --color-text-subtle: #94a3b8;
-    --color-border: #e2e8f0;
-    --color-border-dark: #cbd5e1;
+    --color-text-main: #0B3B36;
+    --color-text-muted: #5F7D7A;
+    --color-text-subtle: #5F7D7A;
+    --color-border: #D6EBE8;
+    --color-border-dark: #A8E0D9;
     
-    /* Brand & Accent (10% Budget) */
-    --color-primary: #2563eb;
-    --color-primary-light: #2563eb;
-    --color-primary-subtle: #eff6ff;
-    --color-primary-hover: #2563eb;
+    /* Brand & Accent */
+    --color-primary: #14919B;
+    --color-primary-light: #2AA5A8;
+    --color-primary-subtle: #E6F7F5;
+    --color-primary-hover: #2AA5A8;
+    --color-secondary: #2AA5A8;
+    --color-chart-line: #14919B;
+    --color-chart-fill: #A8E0D9;
+    --color-input-bg: #EAF6F3;
     
     /* Semantic Status Colors */
-    --color-success: #15803d;
-    --color-success-bg: #f0fdf4;
-    --color-success-border: #bbf7d0;
+    --color-success: #2E7D32;
+    --color-success-bg: #E6F7E6;
+    --color-success-border: #E6F7E6;
     
-    --color-warning: #b45309;
-    --color-warning-bg: #fffbeb;
-    --color-warning-border: #fde68a;
+    --color-warning: #B7791F;
+    --color-warning-bg: #FFF4D6;
+    --color-warning-border: #FFF4D6;
     
-    --color-danger: #b91c1c;
-    --color-danger-bg: #fef2f2;
-    --color-danger-border: #fecaca;
+    --color-danger: #D32F2F;
+    --color-danger-bg: #FDECEC;
+    --color-danger-border: #FDECEC;
     
-    --color-info: #0369a1;
-    --color-info-bg: #f0f9ff;
-    --color-info-border: #bae6fd;
+    --color-info: #2AA5A8;
+    --color-info-bg: #E6F7F5;
+    --color-info-border: #D6EBE8;
     
     /* Layout Dimensions */
     --sidebar-width: 260px;
@@ -88,6 +92,13 @@ body {
     overflow-x: hidden;
 }
 
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="hidden"]),
+select,
+textarea {
+    color: var(--color-text-main);
+    background-color: var(--color-input-bg);
+    border-color: var(--color-border);
+}
 
 a {
     color: var(--color-primary-light);
@@ -142,7 +153,7 @@ img {
     display: none;
     position: fixed;
     inset: 0;
-    background-color: rgba(15, 23, 42, 0.5);
+    background-color: rgba(11, 59, 54, 0.5);
     z-index: 40;
     opacity: 0;
     transition: opacity var(--transition-normal);
@@ -213,7 +224,7 @@ img {
 .sidebar-role-indicator {
     padding: 0.75rem 1.25rem;
     border-bottom: 1px solid var(--color-border);
-    background-color: var(--color-surface-subtle);
+    background-color: var(--color-surface);
 }
 
 .role-badge {
@@ -246,7 +257,7 @@ img {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: var(--color-text-subtle);
+    color: var(--color-primary);
     padding: 0.75rem 0.75rem 0.35rem;
     margin-top: 0.5rem;
 }
@@ -269,7 +280,7 @@ img {
     padding: 0.55rem 0.75rem;
     font-size: 0.9rem;
     font-weight: 500;
-    color: var(--color-text-muted);
+    color: var(--color-text-main);
     border-radius: var(--radius-md);
     transition: all var(--transition-fast);
     white-space: nowrap;
@@ -281,8 +292,8 @@ img {
 }
 
 .nav-item.active a {
-    color: var(--color-primary);
-    background-color: var(--color-primary-subtle);
+    color: #FFFFFF;
+    background-color: var(--color-primary);
     font-weight: 600;
 }
 
@@ -294,7 +305,7 @@ img {
 }
 
 .nav-item.active .nav-icon {
-    color: var(--color-primary);
+    color: #FFFFFF;
 }
 
 .sidebar-footer {
@@ -615,7 +626,7 @@ img {
 .card-footer {
     padding: 0.85rem 1.25rem;
     border-top: 1px solid var(--color-border);
-    background-color: var(--color-surface-subtle);
+    background-color: var(--color-surface);
     border-bottom-left-radius: var(--radius-lg);
     border-bottom-right-radius: var(--radius-lg);
 }
@@ -701,18 +712,18 @@ form .btn-primary:active {
 
 .btn-secondary {
     background-color: var(--color-surface);
-    color: var(--color-text-main);
-    border-color: var(--color-border);
+    color: var(--color-primary);
+    border-color: var(--color-primary);
 }
 
 .btn-secondary:hover {
-    background-color: var(--color-surface-hover);
-    border-color: var(--color-border-dark);
-    color: var(--color-text-main);
+    background-color: var(--color-input-bg);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
 }
 
 .btn-outline {
-    background-color: transparent;
+    background-color: var(--color-surface);
     color: var(--color-primary);
     border-color: var(--color-primary);
 }
@@ -728,7 +739,7 @@ form .btn-primary:active {
 }
 
 .btn-danger:hover {
-    background-color: #991b1b;
+    background-color: #D32F2F;
     color: #ffffff;
 }
 
@@ -779,7 +790,7 @@ form .btn-primary:active {
 .badge-session {
     background-color: var(--color-primary-subtle);
     color: var(--color-primary);
-    border: 1px solid #bfdbfe;
+    border: 1px solid var(--color-border);
     font-weight: 600;
 }
 
@@ -797,7 +808,7 @@ form .btn-primary:active {
     display: none;
     position: fixed;
     inset: 0;
-    background-color: rgba(15, 23, 42, 0.6);
+    background-color: rgba(11, 59, 54, 0.6);
     backdrop-filter: blur(2px);
     z-index: 100;
     align-items: center;
@@ -866,7 +877,7 @@ form .btn-primary:active {
 .modal-footer {
     padding: 1rem 1.25rem;
     border-top: 1px solid var(--color-border);
-    background-color: var(--color-surface-subtle);
+    background-color: var(--color-surface);
     display: flex;
     align-items: center;
     justify-content: flex-end;

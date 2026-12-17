@@ -3,8 +3,8 @@
 {% block extra_css %}
 <style>
     .attendance-page {
-        --attendance-ink: #2563eb;
-        --attendance-line: #dbeafe;
+        --attendance-ink: #0B3B36;
+        --attendance-line: #D6EBE8;
         min-width: 0;
     }
 
@@ -15,7 +15,7 @@
         padding: 1.5rem;
         border: 1px solid var(--attendance-line);
         border-radius: 1.1rem;
-        background: radial-gradient(circle at 90% 10%, rgba(37, 99, 235, 0.1), transparent 34%), linear-gradient(120deg, #eef5ff, #ffffff 68%);
+        background: #FFFFFF;
     }
 
     .attendance-page .page-header > div:first-child {
@@ -30,7 +30,7 @@
     }
 
     .attendance-page .page-description {
-        color: #64748b;
+        color: #5F7D7A;
         margin-top: 0.45rem;
     }
 
@@ -64,14 +64,14 @@
         padding: 1.1rem 1.2rem;
         border: 1px solid var(--attendance-line);
         border-radius: 0.95rem;
-        background: #ffffff;
-        box-shadow: 0 12px 25px rgba(37, 99, 235, 0.07);
+        background: #FFFFFF;
+        box-shadow: 0 12px 25px rgba(11, 59, 54, 0.07);
         transition: transform 160ms ease, box-shadow 160ms ease;
     }
 
     .attendance-page .stat-card:hover {
         transform: translateY(-2px);
-        box-shadow: 0 16px 30px rgba(37, 99, 235, 0.11);
+        box-shadow: 0 16px 30px rgba(11, 59, 54, 0.11);
     }
 
     .attendance-page .stat-card::after {
@@ -81,13 +81,13 @@
         width: 5rem;
         height: 5rem;
         border-radius: 50%;
-        background: linear-gradient(135deg, rgba(37, 99, 235, 0.15), rgba(37, 99, 235, 0.08));
+        background: linear-gradient(135deg, rgba(168, 224, 217, 0.15), rgba(168, 224, 217, 0.08));
         content: "";
         pointer-events: none;
     }
 
     .attendance-page .stat-label {
-        color: #64748b;
+        color: #5F7D7A;
         font-weight: 700;
         letter-spacing: 0.04em;
         font-size: 0.75rem;
@@ -108,13 +108,13 @@
         overflow: hidden;
         border: 1px solid var(--attendance-line);
         border-radius: 1rem;
-        box-shadow: 0 14px 32px rgba(37, 99, 235, 0.07);
+        box-shadow: 0 14px 32px rgba(11, 59, 54, 0.07);
         margin-bottom: 1.5rem;
     }
 
     .attendance-page .card-header {
         padding: 1.1rem 1.35rem;
-        background: linear-gradient(90deg, #f4f7ff, #ffffff);
+        background: #FFFFFF;
         border-bottom-color: var(--attendance-line);
     }
 
@@ -138,8 +138,8 @@
 
     .attendance-page .data-table thead th {
         padding: 0.85rem 1rem;
-        background: linear-gradient(135deg, #2563eb, #3b82f6);
-        color: #dbeafe;
+        background: #E6F7F5;
+        color: #0B3B36;
         border-bottom: 0;
         font-size: 0.72rem;
         letter-spacing: 0.05em;
@@ -148,20 +148,20 @@
     }
 
     .attendance-page .data-table tbody tr:nth-child(even) {
-        background: #fbfdff;
+        background: #FFFFFF;
     }
 
     .attendance-page .data-table tbody tr:hover {
-        background: #eff6ff;
+        background: #EAF6F3;
     }
 
     .attendance-page .data-table tbody td {
         padding: 0.9rem 1rem;
-        border-bottom: 1px solid #eaf2ff;
+        border-bottom: 1px solid #D6EBE8;
     }
 
     .attendance-page .empty-sessions {
-        color: #64748b;
+        color: #5F7D7A;
         text-align: center;
     }
 

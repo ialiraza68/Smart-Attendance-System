@@ -3,8 +3,8 @@
 {% block extra_css %}
 <style>
     .attendance-register {
-        --register-ink: #2563eb;
-        --register-line: #dbeafe;
+        --register-ink: #0B3B36;
+        --register-line: #D6EBE8;
         min-width: 0;
     }
 
@@ -15,7 +15,7 @@
         padding: 1.4rem 1.5rem;
         border: 1px solid var(--register-line);
         border-radius: 1rem;
-        background: radial-gradient(circle at 90% 10%, rgba(37, 99, 235, 0.1), transparent 34%), linear-gradient(120deg, #eef5ff, #ffffff 68%);
+        background: #FFFFFF;
     }
 
     .attendance-register .register-heading {
@@ -25,7 +25,7 @@
     .attendance-register .register-eyebrow {
         display: block;
         margin-bottom: 0.4rem;
-        color: #2563eb;
+        color: #2AA5A8;
         font-size: 0.7rem;
         font-weight: 800;
         letter-spacing: 0.09em;
@@ -46,7 +46,7 @@
         flex-wrap: wrap;
         gap: 0.55rem 0.8rem;
         margin-top: 0.8rem;
-        color: #64748b;
+        color: #5F7D7A;
         font-size: 0.82rem;
     }
 
@@ -57,7 +57,7 @@
     }
 
     .attendance-register .register-meta-item i {
-        color: #64748b;
+        color: #5F7D7A;
     }
 
     .attendance-register .register-actions {
@@ -93,24 +93,24 @@
 
     .attendance-register .session-status--draft,
     .attendance-register .student-status--leave {
-        background: #fef3c7;
-        color: #92400e;
+        background: #FFF4D6;
+        color: #B7791F;
     }
 
     .attendance-register .session-status--submitted,
     .attendance-register .student-status--present {
-        background: #dcfce7;
-        color: #166534;
+        background: #E6F7E6;
+        color: #2E7D32;
     }
 
     .attendance-register .session-status--locked {
-        background: #e0e7ff;
-        color: #3730a3;
+        background: #E6F7F5;
+        color: #0B3B36;
     }
 
     .attendance-register .student-status--absent {
-        background: #fee2e2;
-        color: #991b1b;
+        background: #FDECEC;
+        color: #D32F2F;
     }
 
     .attendance-register .register-card {
@@ -118,12 +118,12 @@
         overflow: hidden;
         border: 1px solid var(--register-line);
         border-radius: 1rem;
-        box-shadow: 0 14px 32px rgba(37, 99, 235, 0.07);
+        box-shadow: 0 14px 32px rgba(11, 59, 54, 0.07);
     }
 
     .attendance-register .card-header {
         padding: 1rem 1.25rem;
-        background: linear-gradient(90deg, #f4f7ff, #ffffff);
+        background: #FFFFFF;
         border-bottom: 1px solid var(--register-line);
     }
 
@@ -144,8 +144,8 @@
         flex-shrink: 0;
         padding: 0.3rem 0.65rem;
         border-radius: 999px;
-        background: #eff6ff;
-        color: #2563eb;
+        background: #E6F7F5;
+        color: #14919B;
         font-size: 0.75rem;
         font-weight: 700;
     }
@@ -153,7 +153,7 @@
     .attendance-register .table-responsive {
         max-width: 100%;
         overflow-x: auto;
-        background: #ffffff;
+        background: #FFFFFF;
         -webkit-overflow-scrolling: touch;
     }
 
@@ -167,8 +167,8 @@
 
     .attendance-register .data-table thead th {
         padding: 0.8rem 1rem;
-        background: linear-gradient(135deg, #2563eb, #3b82f6);
-        color: #dbeafe;
+        background: #E6F7F5;
+        color: #0B3B36;
         border-bottom: 0;
         font-size: 0.72rem;
         letter-spacing: 0.05em;
@@ -177,17 +177,17 @@
     }
 
     .attendance-register .data-table tbody tr:nth-child(even) {
-        background: #fbfdff;
+        background: #FFFFFF;
     }
 
     .attendance-register .data-table tbody tr:hover {
-        background: #eff6ff;
+        background: #EAF6F3;
     }
 
     .attendance-register .data-table tbody td {
         padding: 0.85rem 1rem;
-        border-bottom: 1px solid #eaf2ff;
-        color: #334155;
+        border-bottom: 1px solid #D6EBE8;
+        color: #0B3B36;
         vertical-align: middle;
     }
 
@@ -219,7 +219,7 @@
 
     .attendance-register .empty-register {
         padding: 2rem 1rem;
-        color: #64748b;
+        color: #5F7D7A;
         text-align: center;
     }
 
@@ -278,14 +278,14 @@
             grid-template-columns: minmax(0, 1fr) auto;
             gap: 0.45rem 0.8rem;
             padding: 0.9rem;
-            border: 1px solid #e2e8f0;
+            border: 1px solid #D6EBE8;
             border-radius: 0.8rem;
-            background: #ffffff;
-            box-shadow: 0 3px 10px rgba(37, 99, 235, 0.05);
+            background: #FFFFFF;
+            box-shadow: 0 3px 10px rgba(11, 59, 54, 0.05);
         }
 
         .attendance-register .data-table tbody tr:hover {
-            background: #ffffff;
+            background: #FFFFFF;
         }
 
         .attendance-register .data-table tbody td {
@@ -301,7 +301,7 @@
 
         .attendance-register .data-table tbody td::before {
             flex-shrink: 0;
-            color: #64748b;
+            color: #5F7D7A;
             font-size: 0.68rem;
             font-weight: 700;
             letter-spacing: 0.04em;
@@ -326,7 +326,7 @@
             grid-column: 1;
             grid-row: 2;
             gap: 0.4rem;
-            color: #64748b;
+            color: #5F7D7A;
             font-size: 0.78rem;
         }
 
@@ -342,8 +342,8 @@
             gap: 0.6rem;
             align-items: flex-start;
             padding-top: 0.5rem;
-            border-top: 1px solid #eef2f7;
-            color: #64748b;
+            border-top: 1px solid #D6EBE8;
+            color: #5F7D7A;
             font-size: 0.8rem;
         }
 

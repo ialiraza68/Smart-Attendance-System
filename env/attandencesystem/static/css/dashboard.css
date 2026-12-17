@@ -55,23 +55,23 @@
 }
 
 .stat-icon.icon-students {
-    background-color: #eff6ff;
-    color: #2563eb;
+    background-color: #E6F7F5;
+    color: #2AA5A8;
 }
 
 .stat-icon.icon-teachers {
-    background-color: #f0fdf4;
-    color: #16a34a;
+    background-color: #E6F7F5;
+    color: #2AA5A8;
 }
 
 .stat-icon.icon-academic {
-    background-color: #faf5ff;
-    color: #9333ea;
+    background-color: #E6F7F5;
+    color: #2AA5A8;
 }
 
 .stat-icon.icon-subjects {
-    background-color: #fff7ed;
-    color: #ea580c;
+    background-color: #E6F7F5;
+    color: #2AA5A8;
 }
 
 .stat-value {
@@ -107,7 +107,7 @@
 
 /* Current Session Spotlight Card */
 .session-banner {
-    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+    background: linear-gradient(135deg, #14919B 0%, #2AA5A8 100%);
     color: #ffffff;
     border-radius: var(--radius-lg);
     padding: 1.5rem 1.75rem;
@@ -126,7 +126,7 @@
 
 .session-banner-content p {
     font-size: 0.875rem;
-    color: #bfdbfe;
+    color: #A8E0D9;
 }
 
 .session-banner-badges {
@@ -153,7 +153,7 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background-color: #4ade80;
+    background-color: #E6F7E6;
 }
 
 /* Quick Actions Strip */
@@ -217,7 +217,7 @@
 
 .capacity-bar {
     height: 100%;
-    background-color: var(--color-primary-light);
+    background-color: var(--color-chart-fill);
     border-radius: var(--radius-full);
 }
 
@@ -233,7 +233,7 @@
 .teacher-schedule-card {
     border-left: 4px solid var(--color-primary);
     padding: 1rem;
-    background-color: var(--color-surface-subtle);
+    background-color: var(--color-surface);
     border-radius: var(--radius-md);
     margin-bottom: 0.75rem;
 }

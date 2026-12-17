@@ -15,53 +15,53 @@
     "theme": {
       "extend": {
         "colors": {
-          "surface-container": "#eaedff",
-          "error": "#ba1a1a",
-          "on-surface-variant": "#464555",
-          "inverse-primary": "#c3c0ff",
-          "on-secondary-fixed": "#002114",
-          "on-primary-fixed-variant": "#2563eb",
-          "on-surface": "#131b2e",
-          "secondary-container": "#82f5c1",
-          "on-error": "#ffffff",
-          "on-primary-fixed": "#2563eb",
-          "surface-container-high": "#e2e7ff",
-          "primary": "#2563eb",
-          "surface-bright": "#faf8ff",
-          "on-background": "#131b2e",
-          "primary-container": "#3b82f6",
-          "tertiary-fixed-dim": "#ffb77d",
-          "inverse-on-surface": "#eef0ff",
-          "background": "#faf8ff",
-          "outline": "#777587",
-          "secondary-fixed-dim": "#68dba9",
-          "surface-variant": "#dae2fd",
-          "surface-container-lowest": "#ffffff",
-          "on-surface-variant": "#464555",
-          "surface-dim": "#d2d9f4",
-          "on-secondary-fixed-variant": "#005137",
-          "secondary": "#006c4a",
-          "inverse-surface": "#283044",
-          "surface-container-highest": "#dae2fd",
-          "tertiary-fixed": "#ffdcc3",
-          "tertiary-container": "#934e00",
-          "on-tertiary-container": "#ffd2b1",
-          "surface-tint": "#2563eb",
-          "primary-fixed": "#e2dfff",
-          "tertiary": "#703a00",
-          "error-container": "#ffdad6",
-          "outline-variant": "#c7c4d8",
-          "on-primary": "#ffffff",
-          "on-secondary": "#ffffff",
-          "on-tertiary": "#ffffff",
-          "surface": "#faf8ff",
-          "on-secondary-container": "#00714e",
-          "primary-fixed-dim": "#c3c0ff",
-          "on-error-container": "#93000a",
-          "surface-container-low": "#f2f3ff",
-          "on-tertiary-fixed-variant": "#6e3900",
-          "on-tertiary-fixed": "#2f1500",
-          "secondary-fixed": "#85f8c4"
+          "surface-container": "#EAF6F3",
+          "error": "#D32F2F",
+          "on-surface-variant": "#5F7D7A",
+          "inverse-primary": "#A8E0D9",
+          "on-secondary-fixed": "#0B3B36",
+          "on-primary-fixed-variant": "#0B3B36",
+          "on-surface": "#0B3B36",
+          "secondary-container": "#A8E0D9",
+          "on-error": "#FFFFFF",
+          "on-primary-fixed": "#0B3B36",
+          "surface-container-high": "#EAF6F3",
+          "primary": "#14919B",
+          "surface-bright": "#FFFFFF",
+          "on-background": "#0B3B36",
+          "primary-container": "#2AA5A8",
+          "tertiary-fixed-dim": "#A8E0D9",
+          "inverse-on-surface": "#FFFFFF",
+          "background": "#E6F7F5",
+          "outline": "#5F7D7A",
+          "secondary-fixed-dim": "#A8E0D9",
+          "surface-variant": "#EAF6F3",
+          "surface-container-lowest": "#FFFFFF",
+          "on-surface-variant": "#5F7D7A",
+          "surface-dim": "#D6EBE8",
+          "on-secondary-fixed-variant": "#0B3B36",
+          "secondary": "#2AA5A8",
+          "inverse-surface": "#0B3B36",
+          "surface-container-highest": "#A8E0D9",
+          "tertiary-fixed": "#E6F7F5",
+          "tertiary-container": "#A8E0D9",
+          "on-tertiary-container": "#0B3B36",
+          "surface-tint": "#14919B",
+          "primary-fixed": "#E6F7F5",
+          "tertiary": "#2AA5A8",
+          "error-container": "#FDECEC",
+          "outline-variant": "#D6EBE8",
+          "on-primary": "#FFFFFF",
+          "on-secondary": "#FFFFFF",
+          "on-tertiary": "#FFFFFF",
+          "surface": "#FFFFFF",
+          "on-secondary-container": "#0B3B36",
+          "primary-fixed-dim": "#A8E0D9",
+          "on-error-container": "#D32F2F",
+          "surface-container-low": "#EAF6F3",
+          "on-tertiary-fixed-variant": "#0B3B36",
+          "on-tertiary-fixed": "#0B3B36",
+          "secondary-fixed": "#A8E0D9"
         },
         "borderRadius": {
           "DEFAULT": "0.25rem",
@@ -115,9 +115,9 @@
 
 <style>
   /* Status option dynamic color highlights */
-  .attendance-status option[value="PRESENT"] { color: #006c4a; font-weight: 600; }
-  .attendance-status option[value="ABSENT"] { color: #ba1a1a; font-weight: 600; }
-  .attendance-status option[value="LEAVE"] { color: #934e00; font-weight: 600; }
+  .attendance-status option[value="PRESENT"] { color: #2E7D32; font-weight: 600; }
+  .attendance-status option[value="ABSENT"] { color: #D32F2F; font-weight: 600; }
+  .attendance-status option[value="LEAVE"] { color: #B7791F; font-weight: 600; }
 </style>
 {% endblock %}
 
@@ -139,11 +139,11 @@
     <!-- GET Filter Form -->
     <form method="get" class="grid grid-cols-1 md:grid-cols-3 gap-space-md items-end bg-surface-container-low p-space-md rounded-xl border border-outline-variant/30">
 
-      <label class="flex flex-col gap-1.5 font-label-md text-label-md text-on-surface uppercase tracking-wider font-semibold">
+      <label class="flex flex-col gap-1.5 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider font-semibold">
         Section
         <select
           name="section_id"
-          class="w-full h-10 px-3 rounded-lg bg-surface-container-lowest border border-outline-variant font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary transition-all cursor-pointer"
+          class="w-full h-10 px-3 rounded-lg bg-surface-container border border-outline-variant font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary transition-all cursor-pointer"
           onchange="this.form.submit()"
         >
           <option value="">Select section</option>
@@ -158,10 +158,10 @@
         </select>
       </label>
 
-      <label class="flex flex-col gap-1.5 font-label-md text-label-md text-on-surface uppercase tracking-wider font-semibold">
+      <label class="flex flex-col gap-1.5 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider font-semibold">
         Attendance Date
         <input
-          class="w-full h-10 px-3 rounded-lg bg-surface-container-lowest border border-outline-variant font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary transition-all"
+          class="w-full h-10 px-3 rounded-lg bg-surface-container border border-outline-variant font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary transition-all"
           type="date"
           name="date"
           value="{{ selected_date|date:'Y-m-d' }}"
@@ -247,7 +247,7 @@
         <div class="overflow-x-auto">
           <table class="w-full border-collapse text-left">
             <thead>
-              <tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+              <tr class="bg-background text-on-surface font-label-sm text-label-sm uppercase tracking-wider">
                 <th class="py-3.5 px-space-md w-32">Roll Number</th>
                 <th class="py-3.5 px-space-md min-w-[220px]">Student Name</th>
                 <th class="py-3.5 px-space-md min-w-[200px]">Attendance Status</th>
@@ -257,7 +257,7 @@
             <tbody class="font-body-md text-body-md divide-y divide-outline-variant/10">
 
               {% for row in student_rows %}
-                <tr class="hover:bg-surface-container-low/60 transition-colors">
+                <tr class="hover:bg-surface-container-low transition-colors">
 
                   <!-- Student Roll Number -->
                   <td class="py-3.5 px-space-md font-data-tabular text-data-tabular font-semibold text-primary">
@@ -272,7 +272,7 @@
                   <!-- Attendance Status Dropdown -->
                   <td class="py-3.5 px-space-md">
                     <select
-                      class="attendance-status w-full max-w-xs h-9 px-3 rounded-lg bg-surface-container-low border border-outline-variant font-label-md text-label-md text-on-surface focus:outline-none focus:bg-surface-container-lowest focus:border-primary transition-all cursor-pointer"
+                      class="attendance-status w-full max-w-xs h-9 px-3 rounded-lg bg-surface-container-low border border-outline-variant font-label-md text-label-md text-on-surface focus:outline-none focus:bg-surface-container focus:border-primary transition-all cursor-pointer"
                       name="status_{{ row.student.pk }}"
                     >
                       <option value="">Unmarked</option>
@@ -291,7 +291,7 @@
                   <td class="py-3.5 px-space-md">
                     <input
                       type="text"
-                      class="w-full h-9 px-3 rounded-lg bg-surface-container-low border border-outline-variant/60 font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:bg-surface-container-lowest focus:border-primary transition-all"
+                      class="w-full h-9 px-3 rounded-lg bg-surface-container-low border border-outline-variant/60 font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:bg-surface-container focus:border-primary transition-all"
                       name="remarks_{{ row.student.pk }}"
                       value="{{ row.record.remarks|default:'' }}"
                       placeholder="Optional remarks"
@@ -336,7 +336,7 @@
             name="action"
             value="submit"
             onclick="return confirmSubmit()"
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg shadow-md transition-all active:scale-[0.98]"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg shadow-md transition-all active:scale-[0.98]"
           >
             <span class="material-symbols-outlined text-[20px]">verified</span>
             Submit Attendance
